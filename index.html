@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .delete{
+            background-color: red;
+            padding: 5px 8px;
+            font-size: 10px;
+        }
+        body{
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background: linear-gradient(to right,cyan,rgb(0, 255, 0));
+            text-align: center;
+            margin-top: 50px;
+        }
+        .container{
+            background-color: aliceblue;
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px ;
+        }
+        input{
+            width: 70%;
+            padding: 8px;
+        }
+        button{
+            padding: 8px 12px;
+            background-color: aquamarine;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        ul{
+            list-style-type: none;
+            padding: 0;
+        }
+        li{
+            background: antiquewhite;
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>My To Do List</h2>
+        <input type="text" id="taskinput" placeholder="Enter The Task">
+        <button onclick="add_task()">Add Task</button>
+        <ul id="tasklist"></ul>
+
+    </div>
+    <script>
+        function add_task(){
+            var input = document.getElementById("taskinput");
+            var task  = input.value;
+            if (task == ""){
+                alert("Enter a task");
+                return;
+            }
+            var li = document.createElement("li");
+            li.textContent = task;
+            var del_btn = document.createElement("button");
+            del_btn.textContent = "X";
+            del_btn.className = "delete";
+            del_btn.onclick = function(){
+                li.remove();
+
+            };
+            li.appendChild(del_btn);
+            document.getElementById("tasklist").appendChild(li);
+            input.value = ""
+        }
+    </script>
+</body>
+</html>
